@@ -1,0 +1,169 @@
+substitutions: !include secrets.yaml
+
+esphome:
+  name: flaps
+  platform: ESP32
+  board: esp32dev
+
+wifi:
+  ssid: "MDK2.4"
+  password: ${wifiPassword}
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "ValveRelay Fallback Hotspot"
+    password: "bDsTim5qBi5e"
+
+# Example configuration entry
+#servo:
+#  - id: first_flap
+#    output: pwm_output
+     
+# Example output platform
+# On ESP32, use ledc output
+output:
+  - platform: template
+    id: outputsplit1
+    type: float
+    write_action:
+      - output.set_level:
+          id: pwm_output1
+          level: !lambda return ((0.088-0.03)*(state))+0.03;
+
+  - platform: template
+    id: outputsplit2
+    type: float
+    write_action:
+      - output.set_level:
+          id: pwm_output2
+          level: !lambda return ((0.088-0.03)*(state))+0.03;
+
+  - platform: template
+    id: outputsplit3
+    type: float
+    write_action:
+      - output.set_level:
+          id: pwm_output3
+          level: !lambda return ((0.088-0.03)*(state))+0.03;
+
+  - platform: template
+    id: outputsplit4
+    type: float
+    write_action:
+      - output.set_level:
+          id: pwm_output4
+          level: !lambda return ((0.088-0.03)*(state))+0.03;
+
+  - platform: template
+    id: outputsplit5
+    type: float
+    write_action:
+      - output.set_level:
+          id: pwm_output5
+          level: !lambda return ((0.088-0.03)*(state))+0.03;
+
+  - platform: template
+    id: outputsplit6
+    type: float
+    write_action:
+      - output.set_level:
+          id: pwm_output6
+          level: !lambda return ((0.088-0.03)*(state))+0.03;
+
+  - platform: ledc
+    id: pwm_output1
+    pin: GPIO4
+    frequency: 50 Hz
+
+  - platform: ledc
+    id: pwm_output2
+    pin: GPIO16
+    frequency: 50 Hz
+
+  - platform: ledc
+    id: pwm_output3
+    pin: GPIO17
+    frequency: 50 Hz
+
+  - platform: ledc
+    id: pwm_output4
+    pin: GPIO5
+    frequency: 50 Hz
+
+  - platform: ledc
+    id: pwm_output5
+    pin: GPIO18
+    frequency: 50 Hz
+
+  - platform: ledc
+    id: pwm_output6
+    pin: GPIO19
+    frequency: 50 Hz
+        
+# Example configuration entry
+fan:
+  - platform: speed
+    id: "Flap1"
+    speed_count: 100
+    output: outputsplit1
+    name: "Flap 1"
+
+  - platform: speed
+    id: "Flap2"
+    speed_count: 100
+    output: outputsplit2
+    name: "Flap 2"
+
+  - platform: speed
+    id: "Flap3"
+    speed_count: 100
+    output: outputsplit3
+    name: "Flap 3"
+
+  - platform: speed
+    id: "Flap4"
+    speed_count: 100
+    output: outputsplit4
+    name: "Flap 4"
+
+  - platform: speed
+    id: "Flap5"
+    speed_count: 100
+    output: outputsplit5
+    name: "Flap 5"
+
+  - platform: speed
+    id: "Flap6"
+    speed_count: 100
+    output: outputsplit6
+    name: "Flap 6"
+
+# Example configuration entry for ESP32
+i2c:
+  sda: 21
+  scl: 22
+  scan: true
+  id: bus_a
+
+# Example configuration entry
+sensor:
+  - platform: bme280
+    temperature:
+      name: "BME280 Temperature"
+      oversampling: 16x
+    pressure:
+      name: "BME280 Pressure"
+    humidity:
+      name: "BME280 Humidity"
+    address: 0x76
+    update_interval: 60s
+
+web_server:
+  port: 80
+
+captive_portal:
+
+# Enable logging
+logger:
+
+ota:
