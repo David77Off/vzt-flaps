@@ -166,17 +166,6 @@ F 3 "~" H 3275 1325 50  0001 C CNN
 	1    0    0    -1  
 $EndComp
 $Comp
-L power:PWR_FLAG #FLG0102
-U 1 1 6027F1D8
-P 1775 1375
-F 0 "#FLG0102" H 1775 1450 50  0001 C CNN
-F 1 "PWR_FLAG" H 1775 1548 50  0000 C CNN
-F 2 "" H 1775 1375 50  0001 C CNN
-F 3 "~" H 1775 1375 50  0001 C CNN
-	1    1775 1375
-	-1   0    0    1   
-$EndComp
-$Comp
 L power:PWR_FLAG #FLG0103
 U 1 1 60282F3C
 P 1775 1175
@@ -228,8 +217,6 @@ NoConn ~ 5050 1000
 NoConn ~ 5050 1200
 Wire Wire Line
 	6725 900  6725 2050
-Wire Wire Line
-	1575 1375 1775 1375
 NoConn ~ 1575 1275
 $Comp
 L CustomLib:YAAJ_DCDC_StepDown_LM2596 U2
@@ -243,18 +230,12 @@ F 3 "" H 2525 1275 50  0001 C CNN
 	1    0    0    -1  
 $EndComp
 Wire Wire Line
-	2175 1175 2275 1175
-Wire Wire Line
 	1775 1175 1925 1175
 Connection ~ 1775 1175
-Connection ~ 2175 1175
-Wire Wire Line
-	1775 1375 2175 1375
 Wire Wire Line
 	2175 1375 2175 1575
 Wire Wire Line
 	2175 1575 2475 1575
-Connection ~ 1775 1375
 Wire Wire Line
 	2675 1575 2975 1575
 Wire Wire Line
@@ -277,9 +258,6 @@ Wire Wire Line
 	1925 1175 1925 1950
 Wire Wire Line
 	1925 1950 2150 1950
-Connection ~ 1925 1175
-Wire Wire Line
-	1925 1175 2175 1175
 Wire Wire Line
 	2175 1575 2050 1575
 Wire Wire Line
@@ -418,10 +396,8 @@ NoConn ~ 5550 4475
 NoConn ~ 5550 4575
 NoConn ~ 5550 4675
 NoConn ~ 3950 4675
-NoConn ~ 3950 4775
 NoConn ~ 3950 4475
 NoConn ~ 3950 4375
-NoConn ~ 3950 4175
 NoConn ~ 3950 3475
 NoConn ~ 3950 3375
 NoConn ~ 3950 3275
@@ -466,4 +442,22 @@ Wire Wire Line
 	2050 2250 2550 2250
 Wire Wire Line
 	3275 1950 3925 1950
+Text GLabel 2700 2250 2    50   Input ~ 0
+GND
+Wire Wire Line
+	2550 2250 2700 2250
+Connection ~ 2550 2250
+Wire Wire Line
+	1575 1375 2175 1375
+Wire Wire Line
+	2175 1175 1925 1175
+Connection ~ 1925 1175
+Text GLabel 3900 4775 0    50   Input ~ 0
+GND
+Text GLabel 3900 4175 0    50   Input ~ 0
+GND
+Wire Wire Line
+	3900 4175 3950 4175
+Wire Wire Line
+	3900 4775 3950 4775
 $EndSCHEMATC
