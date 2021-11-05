@@ -1,4 +1,4 @@
-update=22/08/2021 18:44:35
+update=05/11/2021 19:34:47
 version=1
 last_client=kicad
 [general]
@@ -201,7 +201,7 @@ Enabled=0
 [pcbnew/Layer.F.Adhes]
 Enabled=1
 [pcbnew/Layer.B.Paste]
-Enabled=0
+Enabled=1
 [pcbnew/Layer.F.Paste]
 Enabled=1
 [pcbnew/Layer.B.SilkS]

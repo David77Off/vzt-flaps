@@ -18,10 +18,10 @@ Text GLabel 3925 1175 2    50   Input ~ 0
 Text GLabel 3925 1475 2    50   Input ~ 0
 GND
 $Comp
-L Connector_Generic:Conn_01x03 J0
+L Connector_Generic:Conn_01x03 J1
 U 1 1 600E2FDF
 P 1275 2725
-F 0 "J0" H 1193 2400 50  0000 C CNN
+F 0 "J1" H 1193 2400 50  0000 C CNN
 F 1 "Conn_01x03" H 1193 2491 50  0000 C CNN
 F 2 "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Horizontal" H 1275 2725 50  0001 C CNN
 F 3 "~" H 1275 2725 50  0001 C CNN
@@ -29,10 +29,10 @@ F 3 "~" H 1275 2725 50  0001 C CNN
 	-1   0    0    1   
 $EndComp
 $Comp
-L Connector_Generic:Conn_01x03 J1
+L Connector_Generic:Conn_01x03 J2
 U 1 1 600E5A04
 P 1275 3250
-F 0 "J1" H 1193 2925 50  0000 C CNN
+F 0 "J2" H 1193 2925 50  0000 C CNN
 F 1 "Conn_01x03" H 1193 3016 50  0000 C CNN
 F 2 "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Horizontal" H 1275 3250 50  0001 C CNN
 F 3 "~" H 1275 3250 50  0001 C CNN
@@ -40,10 +40,10 @@ F 3 "~" H 1275 3250 50  0001 C CNN
 	-1   0    0    1   
 $EndComp
 $Comp
-L Connector_Generic:Conn_01x03 J2
+L Connector_Generic:Conn_01x03 J3
 U 1 1 600E5E6C
 P 1275 3775
-F 0 "J2" H 1193 3450 50  0000 C CNN
+F 0 "J3" H 1193 3450 50  0000 C CNN
 F 1 "Conn_01x03" H 1193 3541 50  0000 C CNN
 F 2 "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Horizontal" H 1275 3775 50  0001 C CNN
 F 3 "~" H 1275 3775 50  0001 C CNN
@@ -51,10 +51,10 @@ F 3 "~" H 1275 3775 50  0001 C CNN
 	-1   0    0    1   
 $EndComp
 $Comp
-L Connector_Generic:Conn_01x03 J3
+L Connector_Generic:Conn_01x03 J4
 U 1 1 600E60D7
 P 1275 4300
-F 0 "J3" H 1193 3975 50  0000 C CNN
+F 0 "J4" H 1193 3975 50  0000 C CNN
 F 1 "Conn_01x03" H 1193 4066 50  0000 C CNN
 F 2 "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Horizontal" H 1275 4300 50  0001 C CNN
 F 3 "~" H 1275 4300 50  0001 C CNN
@@ -62,10 +62,10 @@ F 3 "~" H 1275 4300 50  0001 C CNN
 	-1   0    0    1   
 $EndComp
 $Comp
-L Connector_Generic:Conn_01x03 J4
+L Connector_Generic:Conn_01x03 J5
 U 1 1 600E62B4
 P 1275 4825
-F 0 "J4" H 1193 4500 50  0000 C CNN
+F 0 "J5" H 1193 4500 50  0000 C CNN
 F 1 "Conn_01x03" H 1193 4591 50  0000 C CNN
 F 2 "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Horizontal" H 1275 4825 50  0001 C CNN
 F 3 "~" H 1275 4825 50  0001 C CNN
@@ -73,10 +73,10 @@ F 3 "~" H 1275 4825 50  0001 C CNN
 	-1   0    0    1   
 $EndComp
 $Comp
-L Connector_Generic:Conn_01x03 J5
+L Connector_Generic:Conn_01x03 J6
 U 1 1 600E64D0
 P 1275 5350
-F 0 "J5" H 1193 5025 50  0000 C CNN
+F 0 "J6" H 1193 5025 50  0000 C CNN
 F 1 "Conn_01x03" H 1193 5116 50  0000 C CNN
 F 2 "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Horizontal" H 1275 5350 50  0001 C CNN
 F 3 "~" H 1275 5350 50  0001 C CNN
@@ -142,10 +142,10 @@ Wire Wire Line
 Wire Wire Line
 	1475 5350 1550 5350
 $Comp
-L Connector:Barrel_Jack_Switch J6
+L Connector:Barrel_Jack_Switch J0
 U 1 1 601C3EC2
 P 1275 1275
-F 0 "J6" H 1332 1592 50  0000 C CNN
+F 0 "J0" H 1332 1592 50  0000 C CNN
 F 1 "Barrel_Jack_Switch" H 1332 1501 50  0000 C CNN
 F 2 "Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal" H 1325 1235 50  0001 C CNN
 F 3 "~" H 1325 1235 50  0001 C CNN
