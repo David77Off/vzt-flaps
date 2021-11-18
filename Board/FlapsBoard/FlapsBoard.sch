@@ -147,7 +147,7 @@ U 1 1 601C3EC2
 P 1275 1275
 F 0 "J0" H 1332 1592 50  0000 C CNN
 F 1 "Barrel_Jack_Switch" H 1332 1501 50  0000 C CNN
-F 2 "Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal" H 1325 1235 50  0001 C CNN
+F 2 "Connector_BarrelJack:BarrelJack_Horizontal" H 1325 1235 50  0001 C CNN
 F 3 "~" H 1325 1235 50  0001 C CNN
 	1    1275 1275
 	1    0    0    -1  
