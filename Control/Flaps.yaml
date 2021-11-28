@@ -145,18 +145,30 @@ i2c:
   scan: true
   id: bus_a
 
-# Example configuration entry
+# bmp280
 sensor:
-  - platform: bme280
+  - platform: bmp280
     temperature:
-      name: "BME280 Temperature"
+      name: "BMP280 Temperature"
       oversampling: 16x
     pressure:
-      name: "BME280 Pressure"
-    humidity:
-      name: "BME280 Humidity"
+      name: "BMP280 Pressure"
     address: 0x76
     update_interval: 60s
+
+# scd30
+  - platform: scd30
+    co2:
+      name: "Workshop CO2"
+      accuracy_decimals: 1
+    temperature:
+      name: "Workshop Temperature"
+      accuracy_decimals: 2
+    humidity:
+      name: "Workshop Humidity"
+      accuracy_decimals: 1
+    address: 0x61
+    update_interval: 5s
 
 web_server:
   port: 80

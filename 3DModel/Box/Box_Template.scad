@@ -15,9 +15,9 @@ show_box=false;	// Whether or not to render the box
 show_lid=true;	// Whether or not to render the lid. To make open boxes with no lid set `show_lid=false` and `lid_type=5`.
 
 // General Settings
-comp_size_deep = 20; // Depth of compartments
-comp_size_x = 156;	 // Size of compartments, X
-comp_size_y = 43;	 // Size of compartments, Y
+comp_size_deep = 27; // Depth of compartments
+comp_size_x = 157;	 // Size of compartments, X
+comp_size_y = 44;	 // Size of compartments, Y
 //wall = 2.5;		    // Width of wall, see `internal_wall` below for alternate inner wall size.
 //repeat_x = 1;		// Number of compartments, X
 //repeat_y = 1;		// Number of compartments, Y
@@ -193,9 +193,10 @@ module ScrewBox(height, dia){
   }
 }
 
-StartPointX = 0.25+wall;
-StartPointY = 0.25+wall;
-//ScrewBox(4,3);
+StartPointX = 0.75+wall;
+StartPointY = 0.75+wall;
+
+//ScrewBoxes
 translate([StartPointX+6, StartPointY+16, 0]){ScrewBox(4,3);}
 translate([StartPointX+48, StartPointY+4, 0]){ScrewBox(4,3);}
 translate([StartPointX+50.5, StartPointY+38.5, 0]){ScrewBox(4,3);}
@@ -204,12 +205,14 @@ translate([StartPointX+119.5, StartPointY+33.5, 0]){ScrewBox(4,3);}
 translate([StartPointX+151.5, StartPointY+38.5, 0]){ScrewBox(4,3);}
 translate([StartPointX+151.5, StartPointY+4, 0]){ScrewBox(4,3);}
 
+//Holders
 translate([-20, (comp_size_y+2*wall-30)/2, 0]){cube([20, 30, wall/2]);}
 translate([comp_size_x+2*wall, (comp_size_y+2*wall-30)/2, 0]){cube([20, 30, wall/2]);}
-//translate([StartPointX+151.5, StartPointY+4, 0]){ScrewBox(4,3);}
 
 difference(){
  make_box();
- translate([StartPointX+52.5, 0, 7+wall]){cube([64, wall, 5]);}
- translate([0, StartPointY+3, 4+wall]){cube([wall, 10, 14]);}
+ //Servos   
+ translate([StartPointX+52.5, 0, 8+wall]){cube([64, wall, 5]);}
+ //Power
+ translate([0, StartPointY+2, 4+wall]){cube([wall, 11, 15]);}
 }
