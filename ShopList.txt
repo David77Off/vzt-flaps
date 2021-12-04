@@ -1,0 +1,49 @@
+- Servos (6pcs)
+https://www.aliexpress.com/item/32975209678.html (All meta 10PCS)
+
+- Ball Joint (6pcs)
+https://www.aliexpress.com/item/4000677444247.html (first variant L19X2.0mm w screw)
+
+- Stainless Steel (3pcs cut at half => 6pcs)
+https://www.aliexpress.com/item/4000682811650.html (5PCS M2x150mm)
+
+- PushRods (6pcs)
+https://www.aliexpress.com/item/4000416924070.html (1.8MM round head)
+
+- Extra Nuts for pushrods (6pcs)
+https://www.aliexpress.com/item/1005001484129317.htm (2mm)
+
+- ESP32 (1pc) (external antenna connector is needed)
+https://www.aliexpress.com/item/32864722159.html (ESP32-WROOM-32U)
+
+- Antenna (1pc)
+https://www.aliexpress.com/item/4000865399746.html (Module Antenna or Red)
+
+- Condensator (2pc)
+https://www.aliexpress.com/item/32812576995.html (16V1000UF 10PCS)
+
+- DC/DC stepdown 3.3V (1pc)
+https://www.aliexpress.com/item/4001349391972.html (3.3V)
+
+- DC/DC stepdown 6V (1pc) XL4015
+https://www.aliexpress.com/item/32466336325.html
+
+- Pin Header
+https://www.aliexpress.com/item/32692944435.html
+
+- Angle pin header
+https://www.aliexpress.com/item/32670913128.html
+
+- Power connector (1pc)
+https://www.aliexpress.com/item/4000034340966.html
+
+----Optional---
+- Power cable (1pc)
+https://www.aliexpress.com/item/32787938767.html
+
+- BME280 (price is high now) or just BMP280 (the same, but cheaper and without humidity measuring) (1pc)
+BME280 - https://www.aliexpress.com/item/1005001621866431.html (BME280-3.3V)
+BMP280 - https://www.aliexpress.com/item/1005001870100187.html
+
+- SCD30 (1pc) (CO2 meter)
+https://www.aliexpress.com/item/1005001863337536.htm
