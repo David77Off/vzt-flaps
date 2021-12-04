@@ -159,13 +159,13 @@ sensor:
 # scd30
   - platform: scd30
     co2:
-      name: "Workshop CO2"
+      name: "SCD30 CO2"
       accuracy_decimals: 1
     temperature:
-      name: "Workshop Temperature"
+      name: "SCD30 Temperature"
       accuracy_decimals: 2
     humidity:
-      name: "Workshop Humidity"
+      name: "SCD30 Humidity"
       accuracy_decimals: 1
     address: 0x61
     update_interval: 5s
