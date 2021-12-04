@@ -25,8 +25,8 @@ https://www.aliexpress.com/item/32812576995.html (16V1000UF 10PCS)
 - DC/DC stepdown 3.3V (1pc)
 https://www.aliexpress.com/item/4001349391972.html (3.3V)
 
-- DC/DC stepdown 6V (1pc) XL4015
-https://www.aliexpress.com/item/32466336325.html
+- DC/DC stepdown 6V (1pc) LM2596
+https://www.aliexpress.com/item/33023128916.html
 
 - Pin Header
 https://www.aliexpress.com/item/32692944435.html
