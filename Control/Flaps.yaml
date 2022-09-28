@@ -11,7 +11,7 @@ wifi:
 
   # Enable fallback hotspot (captive portal) in case wifi connection fails
   ap:
-    ssid: "ValveRelay Fallback Hotspot"
+    ssid: "Flaps Fallback Hotspot"
     password: "bDsTim5qBi5e"
 
 # Example configuration entry
@@ -159,6 +159,7 @@ sensor:
 # scd30
   - platform: scd30
     co2:
+      id: "co2"
       name: "SCD30 CO2"
       accuracy_decimals: 1
     temperature:
