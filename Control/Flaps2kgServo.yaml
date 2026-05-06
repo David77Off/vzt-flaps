@@ -1,7 +1,17 @@
+substitutions:
+  servo_min: "5.2%"
+  servo_idle: "7.7%"
+  servo_max: "10.2%"
+  servo_detach: "2s"
+  servo_transition: "1s"
+
 esphome:
   name: flaps
-  platform: ESP32
+
+esp32:
   board: esp32dev
+  framework:
+    type: arduino
 
 wifi:
   ssid: !secret wifi_ssid
@@ -12,205 +22,94 @@ wifi:
     ssid: "Flaps Fallback Hotspot"
     password: "bDsTim5qBi5e"
 
-api:
-  reboot_timeout: 0s
+packages:
+  flap1: !include
+    file: packages/flap.yaml
+    vars:
+      flap_id: Flap1
+      flap_name: "Flap 1"
+      servo_id: my_servo_1
+      output_id: pwm_output1
+      gpio: GPIO4
+      s_min: ${servo_min}
+      s_idle: ${servo_idle}
+      s_max: ${servo_max}
+  flap2: !include
+    file: packages/flap.yaml
+    vars:
+      flap_id: Flap2
+      flap_name: "Flap 2"
+      servo_id: my_servo_2
+      output_id: pwm_output2
+      gpio: GPIO16
+      s_min: ${servo_min}
+      s_idle: ${servo_idle}
+      s_max: ${servo_max}
+  flap3: !include
+    file: packages/flap.yaml
+    vars:
+      flap_id: Flap3
+      flap_name: "Flap 3"
+      servo_id: my_servo_3
+      output_id: pwm_output3
+      gpio: GPIO17
+      s_min: ${servo_min}
+      s_idle: ${servo_idle}
+      s_max: ${servo_max}
+  flap4: !include
+    file: packages/flap.yaml
+    vars:
+      flap_id: Flap4
+      flap_name: "Flap 4"
+      servo_id: my_servo_4
+      output_id: pwm_output4
+      gpio: GPIO5
+      s_min: ${servo_min}
+      s_idle: ${servo_idle}
+      s_max: ${servo_max}
+  flap5: !include
+    file: packages/flap.yaml
+    vars:
+      flap_id: Flap5
+      flap_name: "Flap 5"
+      servo_id: my_servo_5
+      output_id: pwm_output5
+      gpio: GPIO18
+      s_min: ${servo_min}
+      s_idle: ${servo_idle}
+      s_max: ${servo_max}
+  flap6: !include
+    file: packages/flap.yaml
+    vars:
+      flap_id: Flap6
+      flap_name: "Flap 6"
+      servo_id: my_servo_6
+      output_id: pwm_output6
+      gpio: GPIO19
+      s_min: ${servo_min}
+      s_idle: ${servo_idle}
+      s_max: ${servo_max}
 
-# Example configuration entry
-#servo:
-#  - id: first_flap
-#    output: pwm_output
-     
-# Example output platform
-# On ESP32, use ledc output
-
-number:
-  - platform: template
-    id: "Flap1"
-    name: "Flap 1"
-    min_value: 0
-    initial_value: 0
-    max_value: 100
-    step: 1
-    optimistic: true
-    set_action:
-      then:
-        - servo.write:
-            id: my_servo_1
-            level: !lambda 'return (2 * x - 100.0) / 100.0;'
-
-  - platform: template
-    id: "Flap2"
-    name: "Flap 2"
-    min_value: 0
-    initial_value: 0
-    max_value: 100
-    step: 1
-    optimistic: true
-    set_action:
-      then:
-        - servo.write:
-            id: my_servo_2
-            level: !lambda 'return (2 * x - 100.0) / 100.0;'
-
-  - platform: template
-    id: "Flap3"
-    name: "Flap 3"
-    min_value: 0
-    initial_value: 0
-    max_value: 100
-    step: 1
-    optimistic: true
-    set_action:
-      then:
-        - servo.write:
-            id: my_servo_3
-            level: !lambda 'return (2 * x - 100.0) / 100.0;'
-
-  - platform: template
-    id: "Flap4"
-    name: "Flap 4"
-    min_value: 0
-    initial_value: 0
-    max_value: 100
-    step: 1
-    optimistic: true
-    set_action:
-      then:
-        - servo.write:
-            id: my_servo_4
-            level: !lambda 'return (2 * x - 100.0) / 100.0;'
-
-  - platform: template
-    id: "Flap5"
-    name: "Flap 5"
-    min_value: 0
-    initial_value: 0
-    max_value: 100
-    step: 1
-    optimistic: true
-    set_action:
-      then:
-        - servo.write:
-            id: my_servo_5
-            level: !lambda 'return (2 * x - 100.0) / 100.0;'
-
-  - platform: template
-    id: "Flap6"
-    name: "Flap 6"
-    min_value: 0
-    initial_value: 0
-    max_value: 100
-    step: 1
-    optimistic: true
-    set_action:
-      then:
-        - servo.write:
-            id: my_servo_6
-            level: !lambda 'return (2 * x - 100.0) / 100.0;'
-
-
-servo:
-  - id: my_servo_1
-    output: pwm_output1
-    min_level: 3.8%
-    idle_level: 6.3%
-    max_level: 8.8%
-    auto_detach_time: 2s
-    transition_length: 1s
-
-  - id: my_servo_2
-    output: pwm_output2
-    min_level: 3.8%
-    idle_level: 6.3%
-    max_level: 8.8%
-    auto_detach_time: 2s
-    transition_length: 1s
-
-  - id: my_servo_3
-    output: pwm_output3
-    min_level: 3.8%
-    idle_level: 6.3%
-    max_level: 8.8%
-    auto_detach_time: 2s
-    transition_length: 1s
-
-  - id: my_servo_4
-    output: pwm_output4
-    min_level: 3.8%
-    idle_level: 6.3%
-    max_level: 8.8%
-    auto_detach_time: 2s
-    transition_length: 1s
-
-  - id: my_servo_5
-    output: pwm_output5
-    min_level: 3.8%
-    idle_level: 6.3%
-    max_level: 8.8%
-    auto_detach_time: 2s
-    transition_length: 1s
-
-  - id: my_servo_6
-    output: pwm_output6
-    min_level: 3.8%
-    idle_level: 6.3%
-    max_level: 8.8%
-    auto_detach_time: 2s
-    transition_length: 1s
-
-output:
-  - platform: ledc
-    id: pwm_output1
-    pin: GPIO4
-    frequency: 50 Hz
-
-  - platform: ledc
-    id: pwm_output2
-    pin: GPIO16
-    frequency: 50 Hz
-
-  - platform: ledc
-    id: pwm_output3
-    pin: GPIO17
-    frequency: 50 Hz
-
-  - platform: ledc
-    id: pwm_output4
-    pin: GPIO5
-    frequency: 50 Hz
-
-  - platform: ledc
-    id: pwm_output5
-    pin: GPIO18
-    frequency: 50 Hz
-
-  - platform: ledc
-    id: pwm_output6
-    pin: GPIO19
-    frequency: 50 Hz
-
-# Example configuration entry for ESP32
 i2c:
   sda: 21
   scl: 22
   scan: true
   id: bus_a
 
-# bmp280
 sensor:
-  - platform: bmp280
+  - platform: bmp280_i2c
     temperature:
       name: "BMP280 Temperature"
       oversampling: 16x
     pressure:
       name: "BMP280 Pressure"
     address: 0x76
+    i2c_id: bus_a
     update_interval: 60s
 
-# scd30
   - platform: scd30
     co2:
-      id: "co2"
+      id: "co2_level"
       name: "SCD30 CO2"
       accuracy_decimals: 1
     temperature:
@@ -220,15 +119,23 @@ sensor:
       name: "SCD30 Humidity"
       accuracy_decimals: 1
     address: 0x61
+    i2c_id: bus_a
     update_interval: 5s
+
+mdns:
+  disabled: false
 
 web_server:
   port: 80
+  version: 3
 
 captive_portal:
 
-# Enable logging
 logger:
-  level: VERBOSE
+  level: INFO
+  logs:
+    component: WARN
+    sensor: WARN
 
 ota:
+  - platform: esphome

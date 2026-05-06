@@ -1,0 +1,29 @@
+number:
+  - platform: template
+    id: ${flap_id}
+    name: ${flap_name}
+    min_value: 0
+    initial_value: 50
+    max_value: 100
+    step: 1
+    optimistic: true
+    set_action:
+      then:
+        - servo.write:
+            id: ${servo_id}
+            level: !lambda 'return x / 50.0 - 1.0;'
+
+servo:
+  - id: ${servo_id}
+    output: ${output_id}
+    min_level: ${s_min}
+    idle_level: ${s_idle}
+    max_level: ${s_max}
+    auto_detach_time: ${servo_detach}
+    transition_length: ${servo_transition}
+
+output:
+  - platform: ledc
+    id: ${output_id}
+    pin: ${gpio}
+    frequency: 50 Hz
