@@ -1,0 +1,6 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "FlapsBoard-rescue") (type "Legacy") (uri "${KIPRJMOD}/FlapsBoard-rescue.lib") (options "") (descr ""))
+	(lib (name "815") (type "KiCad") (uri "/Users/davidhruby/Downloads/815/815.kicad_sym") (options "") (descr ""))
+	(lib (name "FlapsLIb") (type "KiCad") (uri "${KIPRJMOD}/FlapsLIb.kicad_sym") (options "") (descr ""))
+)
