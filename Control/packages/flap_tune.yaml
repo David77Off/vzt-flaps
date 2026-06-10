@@ -1,0 +1,21 @@
+output:
+  - platform: ledc
+    id: ${output_id}
+    pin: ${gpio}
+    frequency: 50 Hz
+
+number:
+  - platform: template
+    id: ${flap_id}_pwm
+    name: "${flap_name} PWM %"
+    min_value: ${pwm_min}
+    initial_value: ${pwm_init}
+    max_value: ${pwm_max}
+    step: 0.05
+    optimistic: true
+    restore_value: true
+    set_action:
+      then:
+        - output.set_level:
+            id: ${output_id}
+            level: !lambda 'return x / 100.0;'

@@ -1,0 +1,171 @@
+substitutions:
+  servo_min: "4.5%"
+  servo_idle: "7.2%"
+  servo_max: "9.9%"
+  servo_detach: "5s"
+  servo_transition: "0s"
+
+esphome:
+  name: flaps
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Flaps Fallback Hotspot"
+    password: "bDsTim5qBi5e"
+
+packages:
+  flap1: !include
+    file: packages/flap_PCA9685.yaml
+    vars:
+      flap_id: Flap1
+      flap_name: "Flap 1"
+      servo_id: my_servo_1
+      output_id: pwm_output1
+      channel: "0"
+      s_min: ${servo_min}
+      s_idle: ${servo_idle}
+      s_max: ${servo_max}
+  flap2: !include
+    file: packages/flap_PCA9685.yaml
+    vars:
+      flap_id: Flap2
+      flap_name: "Flap 2"
+      servo_id: my_servo_2
+      output_id: pwm_output2
+      channel: "1"
+      s_min: ${servo_min}
+      s_idle: ${servo_idle}
+      s_max: ${servo_max}
+  flap3: !include
+    file: packages/flap_PCA9685.yaml
+    vars:
+      flap_id: Flap3
+      flap_name: "Flap 3"
+      servo_id: my_servo_3
+      output_id: pwm_output3
+      channel: "2"
+      s_min: ${servo_min}
+      s_idle: ${servo_idle}
+      s_max: ${servo_max}
+  flap4: !include
+    file: packages/flap_PCA9685.yaml
+    vars:
+      flap_id: Flap4
+      flap_name: "Flap 4"
+      servo_id: my_servo_4
+      output_id: pwm_output4
+      channel: "3"
+      s_min: ${servo_min}
+      s_idle: ${servo_idle}
+      s_max: ${servo_max}
+  flap5: !include
+    file: packages/flap_PCA9685.yaml
+    vars:
+      flap_id: Flap5
+      flap_name: "Flap 5"
+      servo_id: my_servo_5
+      output_id: pwm_output5
+      channel: "4"
+      s_min: ${servo_min}
+      s_idle: ${servo_idle}
+      s_max: ${servo_max}
+  flap6: !include
+    file: packages/flap_PCA9685.yaml
+    vars:
+      flap_id: Flap6
+      flap_name: "Flap 6"
+      servo_id: my_servo_6
+      output_id: pwm_output6
+      channel: "5"
+      s_min: ${servo_min}
+      s_idle: ${servo_idle}
+      s_max: ${servo_max}
+
+i2c:
+  sda: 21
+  scl: 22
+  scan: true
+  id: bus_a
+
+pca9685:
+  - id: pca9685_hub
+    frequency: 50
+    address: 0x40
+    i2c_id: bus_a
+
+button:
+  - platform: restart
+    name: "Restart"
+
+switch:
+  - platform: gpio
+    id: pca_oe
+    name: "PCA9685 Output Enable"
+    pin:
+      number: GPIO23
+      inverted: true
+    restore_mode: ALWAYS_OFF
+    internal: true
+
+script:
+  - id: pca_oe_hold
+    mode: restart
+    then:
+      - switch.turn_on: pca_oe
+      - delay: 4s
+      - switch.turn_off: pca_oe
+
+sensor:
+  - platform: bme280_i2c
+    temperature:
+      name: "BME280 Temperature"
+      oversampling: 16x
+    pressure:
+      name: "BME280 Pressure"
+    humidity:
+      name: "BME280 Humidity"
+    address: 0x76
+    i2c_id: bus_a
+    update_interval: 60s
+
+  - platform: scd30
+    co2:
+      id: "co2_level"
+      name: "SCD30 CO2"
+      accuracy_decimals: 1
+    temperature:
+      name: "SCD30 Temperature"
+      accuracy_decimals: 2
+    humidity:
+      name: "SCD30 Humidity"
+      accuracy_decimals: 1
+    address: 0x61
+    i2c_id: bus_a
+    update_interval: 5s
+
+mdns:
+  disabled: false
+
+web_server:
+  port: 80
+  version: 3
+
+captive_portal:
+
+logger:
+  level: INFO
+  logs:
+    component: WARN
+    sensor: WARN
+
+ota:
+  - platform: esphome
