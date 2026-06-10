@@ -1,3 +1,4 @@
+$fn=1000;
 // Download both files into the same directory and make a copy of this template for each project. Adjust the variables and values as needed to override the defaults in this file as needed. In this way you can replace the `Ultimate_Box_Generator.scad` file with a new version without having to track and restore your changes.
 
 // If you want to use any framework variables in calulations you must import them here. If you want to also change the variable you must use a second line below to do that.
@@ -12,10 +13,10 @@ include    <Ultimate_Box_Generator.scad>;
 
 // Parts to render. To do more complex opperations disable these and manually call make_box() and make_lid() instead.
 show_box=false;	// Whether or not to render the box
-show_lid=true;	// Whether or not to render the lid. To make open boxes with no lid set `show_lid=false` and `lid_type=5`.
+show_lid=false;	// Whether or not to render the lid. To make open boxes with no lid set `show_lid=false` and `lid_type=5`.
 
 // General Settings
-comp_size_deep = 27; // Depth of compartments
+comp_size_deep = 40; // Depth of compartments
 comp_size_x = 157;	 // Size of compartments, X
 comp_size_y = 44;	 // Size of compartments, Y
 //wall = 2.5;		    // Width of wall, see `internal_wall` below for alternate inner wall size.
