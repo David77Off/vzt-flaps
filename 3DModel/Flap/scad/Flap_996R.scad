@@ -2,7 +2,7 @@ $fn=1000;
 
 //------------------Variables-----------------
 //Typ objektu
-typObjektu = 6; //1 - horni cast klapky, 2 - spodni cast klapky, 3 - vnitrni cast, 4 - testovaci trubka, 5 - slepovaci trn
+typObjektu = 3; //1 - horni cast klapky, 2 - spodni cast klapky, 3 - vnitrni cast, 4 - testovaci trubka, 5 - slepovaci trn, 6 - komplet klapka (horni + spodni cast)
 
 //Limec
 vnejsiPrumer = 115;
@@ -280,7 +280,7 @@ module VnitrniCast()
     } 
     
     vzdalenostOtvoru = vyskaOtvoru + tloustkaVnitrku;
-    delkaHrany = vzdalenostOtvoru + prumerOtvoru/2 + materialNadOtvorem;
+    delkaHrany = vzdalenostOtvoru + prumerOtvoru/2 + 2 * materialNadOtvorem;
     translate([-(1/sin(45))*materialNadOtvorem,vzdalenostOdStredu,tloustkaVnitrku/2])
     {
         rotate([0, 45, 0])
