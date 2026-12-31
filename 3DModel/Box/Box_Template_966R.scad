@@ -16,7 +16,7 @@ show_box=false;	// Whether or not to render the box
 show_lid=false;	// Whether or not to render the lid. To make open boxes with no lid set `show_lid=false` and `lid_type=5`.
 
 // General Settings
-comp_size_deep = 27; // Depth of compartments
+comp_size_deep = 42; // Depth of compartments
 comp_size_x = 200;	 // Size of compartments, X
 comp_size_y = 44;	 // Size of compartments, Y
 //wall = 2.5;		    // Width of wall, see `internal_wall` below for alternate inner wall size.
@@ -194,26 +194,30 @@ module ScrewBox(height, dia){
   }
 }
 
-StartPointX = 0.75+wall;
-StartPointY = 0.75+wall;
+if(!show_box)
+{
+    StartPointX = 0.75+wall;
+    StartPointY = 0.75+wall;
 
-//ScrewBoxes
-translate([StartPointX+6, StartPointY+36.5, 0]){ScrewBox(4,3);}
-translate([StartPointX+194, StartPointY+6, 0]){ScrewBox(4,3);}
-translate([StartPointX+194, StartPointY+36.5, 0]){ScrewBox(4,3);}
-//translate([StartPointX+119.5, StartPointY+4, 0]){ScrewBox(4,3);}
-//translate([StartPointX+119.5, StartPointY+33.5, 0]){ScrewBox(4,3);}
-//translate([StartPointX+151.5, StartPointY+38.5, 0]){ScrewBox(4,3);}
-//translate([StartPointX+151.5, StartPointY+4, 0]){ScrewBox(4,3);}
+    //ScrewBoxes
+    translate([StartPointX+6, StartPointY+36.5, 0]){ScrewBox(4,3);}
+    translate([StartPointX+194, StartPointY+6, 0]){ScrewBox(4,3);}
+    translate([StartPointX+194, StartPointY+36.5, 0]){ScrewBox(4,3);}
+    //translate([StartPointX+119.5, StartPointY+4, 0]){ScrewBox(4,3);}
+    //translate([StartPointX+119.5, StartPointY+33.5, 0]){ScrewBox(4,3);}
+    //translate([StartPointX+151.5, StartPointY+38.5, 0]){ScrewBox(4,3);}
+    //translate([StartPointX+151.5, StartPointY+4, 0]){ScrewBox(4,3);}
 
-//Holders
-translate([-20, (comp_size_y+2*wall-30)/2, 0]){cube([20, 30, wall/2]);}
-translate([comp_size_x+2*wall, (comp_size_y+2*wall-30)/2, 0]){cube([20, 30, wall/2]);}
+    //Holders
+    translate([-20, (comp_size_y+2*wall-30)/2, 0]){cube([20, 30, wall/2]);}
+    translate([comp_size_x+2*wall, (comp_size_y+2*wall-30)/2, 0]){cube([20, 30, wall/2]);}
 
-difference(){
- make_box();
- //Servos   
- translate([StartPointX+52.5, 0, 8+wall]){cube([64, wall, 5]);}
- //Power
- translate([0, StartPointY+2, 4+wall]){cube([wall, 11, 15]);}
+
+    difference(){
+     make_box();
+     //Servos   
+     translate([StartPointX+105, 0, 9+wall]){cube([30, wall, 40]);}
+     //Power
+     translate([0, StartPointY+2, 4+wall]){cube([wall, 11, 15]);}
+    }
 }

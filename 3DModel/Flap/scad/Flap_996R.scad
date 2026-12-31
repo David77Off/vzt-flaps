@@ -42,10 +42,10 @@ odskokOdTrubky = .5;
 delkaOsy = 2.5;
 vuleOsy = 0.5;
 tloustkaTahla = 3;
-vyskaOtvoru = 13;
-prumerOtvoru = 2;
-materialNadOtvorem = 3;
-vzdalenostOdStredu = 0;
+vyskaOtvoru = 20;
+prumerOtvoru = 3;
+materialNadOtvorem = 4;
+vzdalenostOdStredu = -2.5;
 
 //Testovaci stojan
 rezervaOdTrubky = 5;
