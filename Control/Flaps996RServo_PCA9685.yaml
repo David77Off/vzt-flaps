@@ -1,12 +1,27 @@
 substitutions:
-  servo_min: "4.5%"
-  servo_idle: "7.2%"
-  servo_max: "9.9%"
-  servo_detach: "5s"
-  servo_transition: "0s"
+  servo_min: "3.2%"    # doraz MIN = otevreno (pos 0)
+  servo_idle: "6.55%"  # stred rozsahu (pos 50) = (min+max)/2
+  servo_max: "9.9%"    # doraz MAX = zavreno (pos 100)
+  servo_detach: "5s"   # cas na dojezd serva pred odpojenim PWM
 
 esphome:
   name: flaps
+  on_boot:
+    priority: -100
+    then:
+      - logger.log: "BOOT: reapplying restored flap positions"
+      # rozjezd rozlozeny v case kvuli proudove spicce na 5V vetvi
+      - script.execute: Flap1_move
+      - delay: 300ms
+      - script.execute: Flap2_move
+      - delay: 300ms
+      - script.execute: Flap3_move
+      - delay: 300ms
+      - script.execute: Flap4_move
+      - delay: 300ms
+      - script.execute: Flap5_move
+      - delay: 300ms
+      - script.execute: Flap6_move
 
 esp32:
   board: esp32dev
@@ -30,10 +45,7 @@ packages:
       flap_name: "Flap 1"
       servo_id: my_servo_1
       output_id: pwm_output1
-      channel: "0"
-      s_min: ${servo_min}
-      s_idle: ${servo_idle}
-      s_max: ${servo_max}
+      channel: "15"
   flap2: !include
     file: packages/flap_PCA9685.yaml
     vars:
@@ -41,10 +53,7 @@ packages:
       flap_name: "Flap 2"
       servo_id: my_servo_2
       output_id: pwm_output2
-      channel: "1"
-      s_min: ${servo_min}
-      s_idle: ${servo_idle}
-      s_max: ${servo_max}
+      channel: "14"
   flap3: !include
     file: packages/flap_PCA9685.yaml
     vars:
@@ -52,10 +61,7 @@ packages:
       flap_name: "Flap 3"
       servo_id: my_servo_3
       output_id: pwm_output3
-      channel: "2"
-      s_min: ${servo_min}
-      s_idle: ${servo_idle}
-      s_max: ${servo_max}
+      channel: "13"
   flap4: !include
     file: packages/flap_PCA9685.yaml
     vars:
@@ -63,10 +69,7 @@ packages:
       flap_name: "Flap 4"
       servo_id: my_servo_4
       output_id: pwm_output4
-      channel: "3"
-      s_min: ${servo_min}
-      s_idle: ${servo_idle}
-      s_max: ${servo_max}
+      channel: "12"
   flap5: !include
     file: packages/flap_PCA9685.yaml
     vars:
@@ -74,10 +77,7 @@ packages:
       flap_name: "Flap 5"
       servo_id: my_servo_5
       output_id: pwm_output5
-      channel: "4"
-      s_min: ${servo_min}
-      s_idle: ${servo_idle}
-      s_max: ${servo_max}
+      channel: "11"
   flap6: !include
     file: packages/flap_PCA9685.yaml
     vars:
@@ -85,10 +85,7 @@ packages:
       flap_name: "Flap 6"
       servo_id: my_servo_6
       output_id: pwm_output6
-      channel: "5"
-      s_min: ${servo_min}
-      s_idle: ${servo_idle}
-      s_max: ${servo_max}
+      channel: "10"
 
 i2c:
   sda: 21
@@ -121,36 +118,21 @@ script:
     mode: restart
     then:
       - switch.turn_on: pca_oe
-      - delay: 4s
+      - delay: ${servo_detach}
+      # rezerva, aby OE vypnul az po servo.detach v move skriptu
+      - delay: 500ms
       - switch.turn_off: pca_oe
 
 sensor:
-  - platform: bme280_i2c
+  - platform: bmp280_i2c
     temperature:
-      name: "BME280 Temperature"
+      name: "BMP280 Temperature"
       oversampling: 16x
     pressure:
-      name: "BME280 Pressure"
-    humidity:
-      name: "BME280 Humidity"
+      name: "BMP280 Pressure"
     address: 0x76
     i2c_id: bus_a
     update_interval: 60s
-
-  - platform: scd30
-    co2:
-      id: "co2_level"
-      name: "SCD30 CO2"
-      accuracy_decimals: 1
-    temperature:
-      name: "SCD30 Temperature"
-      accuracy_decimals: 2
-    humidity:
-      name: "SCD30 Humidity"
-      accuracy_decimals: 1
-    address: 0x61
-    i2c_id: bus_a
-    update_interval: 5s
 
 mdns:
   disabled: false

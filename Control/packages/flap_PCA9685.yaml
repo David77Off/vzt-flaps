@@ -1,32 +1,51 @@
 number:
+  # Pozice 0-100 % (0 = otevreno, 100 = zavreno), tak ji posila Loxone
   - platform: template
     id: ${flap_id}
     name: ${flap_name}
     min_value: 0
-    initial_value: 50
+    initial_value: 0
     max_value: 100
     step: 1
-    optimistic: true
+    mode: slider
+    optimistic: false
+    restore_value: true
     set_action:
       then:
-        - script.execute: pca_oe_hold
-        - servo.write:
-            id: ${servo_id}
-            level: !lambda 'return x / 50.0 - 1.0;'
-        - delay: ${servo_detach}
-        - output.set_level:
-            id: ${output_id}
-            level: 0
-        - delay: 50ms
-        - servo.detach: ${servo_id}
+        # Loxone posila polohu kazdych 10 s. Stejnou preskocit, jinak je servo
+        # pod proudem pulku casu a prehriva se.
+        - if:
+            condition:
+              lambda: 'return !(fabsf(x - id(${flap_id}).state) < 0.5f);'
+            then:
+              - lambda: 'id(${flap_id}).publish_state(x);'
+              - script.execute: ${flap_id}_move
+
+script:
+  # Prejede na pozici pres nativni servo, pak detach (PWM 0)
+  - id: ${flap_id}_move
+    mode: restart
+    then:
+      - script.execute: pca_oe_hold
+      - servo.write:
+          id: ${servo_id}
+          level: !lambda 'return id(${flap_id}).state / 50.0 - 1.0;'
+      - lambda: |-
+          ESP_LOGI("${flap_id}", "MOVE pos=%.0f%% -> servo=%.2f",
+                   id(${flap_id}).state, id(${flap_id}).state / 50.0 - 1.0);
+      - delay: ${servo_detach}
+      - servo.detach: ${servo_id}
+      - logger.log:
+          format: "DETACH pwm=0"
+          tag: "${flap_id}"
 
 servo:
   - id: ${servo_id}
     output: ${output_id}
-    min_level: ${s_min}
-    idle_level: ${s_idle}
-    max_level: ${s_max}
-    transition_length: ${servo_transition}
+    min_level: ${servo_min}
+    idle_level: ${servo_idle}
+    max_level: ${servo_max}
+    transition_length: 0s
 
 output:
   - platform: pca9685
