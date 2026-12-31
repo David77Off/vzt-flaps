@@ -1,0 +1,18 @@
+[Unit]
+Description=Vrácení klapek VZT po přerušeném testu
+ConditionPathExists=@SLOZKA@/probiha.json
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+User=@UZIVATEL@
+WorkingDirectory=@SLOZKA@
+EnvironmentFile=-@SLOZKA@/klapky.env
+ExecStart=@SLOZKA@/venv/bin/python @SLOZKA@/klapky_test.py uklid
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target

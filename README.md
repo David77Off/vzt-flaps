@@ -10,7 +10,8 @@
 | `Board/` | desky v KiCadu, `FlapsBoard` a novější `FlapsBoardV2` |
 | `Control/` | firmware pro ESPHome, pro serva 966R s ovladačem PCA9685 je to `Flaps996RServo_PCA9685.yaml` |
 | `3DModel/` | klapka a krabička pro 3D tisk |
-| `Test/` | skript, který ověří, že se klapky opravdu hýbou |
+| `Test/` | skript, který jednorázově ověří, že se klapky opravdu hýbou |
+| [`Test/denni/`](Test/denni/README.md) | automatický denní test na Raspberry Pi, změny hlásí na Discord |
 | `ShopList.txt` | nákupní seznam |
 
 ## Firmware
