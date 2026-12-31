@@ -1,0 +1,17 @@
+[Unit]
+Description=Denní test klapek VZT
+Wants=network-online.target
+After=network-online.target
+# Když se klapky nepodaří vrátit, zkouší to klapky-uklid každou minutu.
+OnFailure=klapky-uklid.service
+
+[Service]
+Type=oneshot
+User=@UZIVATEL@
+WorkingDirectory=@SLOZKA@
+EnvironmentFile=-@SLOZKA@/klapky.env
+ExecStart=@SLOZKA@/venv/bin/python @SLOZKA@/klapky_test.py test --cekat 240
+ExecStopPost=@SLOZKA@/venv/bin/python @SLOZKA@/klapky_test.py uklid
+TimeoutStartSec=6h
+TimeoutStopSec=5min
+Nice=5

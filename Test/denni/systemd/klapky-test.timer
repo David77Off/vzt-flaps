@@ -1,0 +1,9 @@
+[Unit]
+Description=Denní test klapek VZT ve 12:00
+
+# Zmeškaný běh se schválně nedohání (bez Persistent=true), aby test nezačal v noci po zapnutí stroje.
+[Timer]
+OnCalendar=*-*-* 12:00:00
+
+[Install]
+WantedBy=timers.target

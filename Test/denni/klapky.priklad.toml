@@ -1,0 +1,51 @@
+# Nastavení denního testu klapek. Zkopíruj jako klapky.toml a uprav.
+# Hesla a webhook sem nepatří, ty jsou v klapky.env (viz README.md).
+
+stroj = "doma"                 # jméno na začátku každé zprávy
+
+[klapky]                       # číslo z názvu „Flap N“ v ESPHome = název do zpráv
+1 = "obývák"
+2 = "ložnice"
+3 = "pracovna"
+
+[esphome]
+adresa = "192.168.1.50"        # ESPHome se zapnutým web_server
+zavreno = 100                  # hodnota „Flap N“, při které je klapka zavřená (0 nebo 100)
+
+# ---------- Měření: vyber jednu možnost ----------
+
+[mereni]
+typ = "atrea"                  # Atrea RD5 přes Modbus TCP
+adresa = "192.168.1.51"
+min_privod = 250               # m³/h se všemi klapkami otevřenými; při menším průtoku se neměří
+max_odvod = 100                # m³/h; při větším odvodu VZT větrá a měření by nevyšlo
+min_pokles = 7                 # m³/h, o kolik musí zavření klapky snížit přívod
+min_narust_m1 = 80             # mV, nebo o kolik musí zvednout napětí ventilátoru
+
+# [mereni]
+# typ = "ha"                   # senzory z Home Assistantu, musí se obnovovat aspoň po 5 s
+# privod = "sensor.vzt_privod"
+# odvod = "sensor.vzt_odvod"   # volitelné
+# m1 = "sensor.vzt_m1"         # volitelné, napětí ventilátoru přívodu ve voltech
+# rezim = "sensor.vzt_rezim"   # volitelné, změna režimu měření zneplatní
+# min_privod = 250
+
+# ---------- Řízení: vyber jednu možnost ----------
+
+[rizeni]
+typ = "primo"                  # klapky se nastavují rovnou v ESPHome
+# automatizace = "automation.rizeni_klapek"   # automatizace HA, která se na dobu testu vypne
+
+# [rizeni]
+# typ = "loxone"
+# adresa = "192.168.1.52"
+# prepinac_testu = "uuid"      # volitelné, přepínač, se kterým platí ruční nastavení i při větrání
+# [rizeni.rucne]               # virtuální vstupy: −1 = automatika, 0 = zavřít, 100 = otevřít
+# 1 = "uuid"
+# 2 = "uuid"
+# 3 = "uuid"
+
+# ---------- Jen když se používá Home Assistant (token v HA_TOKEN) ----------
+
+# [homeassistant]
+# adresa = "http://homeassistant.local:8123"
